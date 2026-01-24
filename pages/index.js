@@ -1,64 +1,110 @@
 import Link from 'next/link';
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
+import FeatureList from '../components/FeatureList';
 import NavBar from '../components/NavBar';
+import ShowcaseCarousel from '../components/ShowcaseCarousel';
+import { smoothTransition } from '../lib/motion';
 import styles from '../styles/Home.module.scss';
 
 const features = [
   {
     title: 'Role-aware dashboards',
-    body: 'Funders manage bursaries and review applications; applicants track submissions and statuses.',
+    body: 'Funder and applicant workspaces stay in sync.',
   },
   {
     title: 'Secure by design',
-    body: 'Supabase auth + row-level security keep funder data private and applications scoped to their owners.',
+    body: 'OAuth + row-level security keep data scoped.',
   },
   {
     title: 'Document workflow',
-    body: 'Applicants upload supporting docs; funders verify, comment, and decide with clear audit trails.',
+    body: 'Upload, verify, decide with clean trails.',
   },
   {
     title: 'Signals & notifications',
-    body: 'Status changes and deadlines trigger alerts so no one misses a step.',
+    body: 'Status and deadline alerts in real time.',
+  },
+];
+
+const operationsSlides = [
+  {
+    id: 'intake',
+    eyebrow: 'Intake',
+    title: 'Intake that scales',
+    body: 'Eligibility, documents, and deadlines in one flow.',
+    media: {
+      type: 'video',
+      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      poster: 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1600&auto=format&fit=crop',
+    },
+  },
+  {
+    id: 'review',
+    eyebrow: 'Review',
+    title: 'Decision-ready review',
+    body: 'Score, comment, and shortlist with audit trails.',
+    media: {
+      type: 'image',
+      src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop',
+    },
+  },
+  {
+    id: 'signals',
+    eyebrow: 'Signals',
+    title: 'Status you can trust',
+    body: 'Live updates and next-step prompts.',
+    media: {
+      type: 'image',
+      src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop',
+    },
+  },
+];
+
+const supportNotes = [
+  {
+    title: 'Onboarding partners',
+    body: 'We model eligibility, scoring, and review roles.',
+  },
+  {
+    title: 'Self-serve sandbox',
+    body: 'Start with demos, move to production when ready.',
+  },
+];
+
+const supportSlides = [
+  {
+    id: 'onboarding',
+    eyebrow: 'Onboarding',
+    title: 'Launch-ready in days',
+    body: 'Templates for requirements, docs, and reviews.',
+    media: {
+      type: 'image',
+      src: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop',
+    },
+  },
+  {
+    id: 'governance',
+    eyebrow: 'Governance',
+    title: 'Compliance-friendly ops',
+    body: 'Audit trails and clean exports for reporting.',
+    media: {
+      type: 'image',
+      src: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop',
+    },
   },
 ];
 
 export default function Home() {
-  const heroRef = useRef(null);
-  const sectionOneRef = useRef(null);
-  const sectionTwoRef = useRef(null);
-
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ['start end', 'end start'],
-  });
-  const { scrollYProgress: sectionOneProgress } = useScroll({
-    target: sectionOneRef,
-    offset: ['start end', 'end start'],
-  });
-  const { scrollYProgress: sectionTwoProgress } = useScroll({
-    target: sectionTwoRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const heroParallax = useTransform(heroProgress, [0, 1], [0, -160]);
-  const sectionOneParallax = useTransform(sectionOneProgress, [0, 1], [0, -130]);
-  const sectionOneMediaParallax = useTransform(sectionOneProgress, [0, 1], [0, -220]);
-  const sectionTwoParallax = useTransform(sectionTwoProgress, [0, 1], [0, -130]);
-  const sectionTwoMediaParallax = useTransform(sectionTwoProgress, [0, 1], [0, -220]);
-
   return (
     <>
       <NavBar />
 
       <main id="top" className={styles.page}>
         <motion.div
-          ref={heroRef}
+          data-scroll-section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={smoothTransition}
           className={styles.hero}
-          style={{ y: heroParallax }}
         >
           <div className={styles.hero__media} aria-hidden="true">
             <video
@@ -75,11 +121,16 @@ export default function Home() {
           </div>
 
           <div className={styles.hero__content}>
-            <span className={styles.hero__pill}>bap. - bursary application platform</span>
+            <span className={styles.hero__pill}>
+              <span className={styles.hero__pillBrand}>
+                <span className={styles.hero__pillBrandText}>bap</span>
+                <span className={styles.hero__pillBrandDot}>.</span>
+              </span>
+              <span className={styles.hero__pillText}>bursary application platform</span>
+            </span>
             <h1 className={styles.hero__title}>Operational tooling for modern bursary programs</h1>
             <p className={styles.hero__copy}>
-              bap. gives sponsors production-grade dashboards to publish, vet, and award bursaries while applicants get a
-              guided workspace with status clarity and document control.
+              Publish, review, and award bursaries in one calm workspace.
             </p>
 
             <div className={styles.hero__actions}>
@@ -93,67 +144,35 @@ export default function Home() {
           </div>
         </motion.div>
 
-        <motion.section ref={sectionOneRef} className={styles.section} style={{ y: sectionOneParallax }}>
-          <motion.div className={styles.section__media} style={{ y: sectionOneMediaParallax }} aria-hidden="true">
-            <img
-              className={styles.section__image}
-              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
-              alt=""
-            />
-            <div className={styles.section__overlay} />
-          </motion.div>
-
+        <section className={styles.section} data-scroll-section>
           <div className={styles.section__content}>
             <div className={styles.section__header}>
               <h2 className={styles.section__title}>Built for bursary operations</h2>
               <p className={styles.section__lede}>Governed data, role-aware workflows, and calm UI built for production.</p>
             </div>
 
-            <div className={styles['feature-grid']}>
-              {features.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  className={styles['feature-card']}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 * index, duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-                >
-                  <h3 className={styles['feature-card__title']}>{item.title}</h3>
-                  <p className={styles['feature-card__body']}>{item.body}</p>
-                </motion.div>
-              ))}
-            </div>
+            <FeatureList items={features} />
           </div>
-        </motion.section>
 
-        <motion.section ref={sectionTwoRef} className={styles.section} style={{ y: sectionTwoParallax }}>
-          <motion.div className={styles.section__media} style={{ y: sectionTwoMediaParallax }} aria-hidden="true">
-            <img
-              className={styles.section__image}
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop"
-              alt=""
-            />
-            <div className={styles.section__overlay} />
-          </motion.div>
+          <div className={styles.section__showcase}>
+            <ShowcaseCarousel slides={operationsSlides} />
+          </div>
+        </section>
 
+        <section className={`${styles.section} ${styles['section--reverse']}`} data-scroll-section>
           <div className={styles.section__content}>
             <div className={styles.section__header}>
               <h2 className={styles.section__title}>Need onboarding help?</h2>
               <p className={styles.section__lede}>We help teams launch quickly and stay compliant.</p>
             </div>
 
-            <div className={`${styles['contact-card']} ${styles.contact}`}>
-              <p className={styles.contact__note}>
-                Set up review workflows, eligibility checks, and document templates. Our team can tailor bap. to your
-                fund's governance and audit requirements.
-              </p>
-              <p className={styles.contact__note}>
-                Prefer self-serve? Start with the demo bursaries and sample applications in the sandbox and switch to
-                production when you're ready.
-              </p>
-            </div>
+            <FeatureList items={supportNotes} />
           </div>
-        </motion.section>
+
+          <div className={styles.section__showcase}>
+            <ShowcaseCarousel slides={supportSlides} interval={7200} />
+          </div>
+        </section>
       </main>
     </>
   );

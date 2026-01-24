@@ -22,7 +22,7 @@
 
 .title {
   margin: 0;
-  color: $ink;
+  color: color-mix(in srgb, $ink 78%, $primary 22%);
   font-size: 2rem;
   line-height: 1.2;
 }

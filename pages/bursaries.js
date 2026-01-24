@@ -22,14 +22,14 @@ export default function Bursaries({ bursaries }) {
     <>
       <NavBar />
       <main className={styles.page}>
-        <div className={styles.section__header}>
+        <div className={styles.section__header} data-scroll-section>
           <h1 className={styles.section__title}>Open bursaries</h1>
           <p className={styles.section__lede}>
             Production-ready listing views with filters, eligibility checks, and consistent application flows.
           </p>
         </div>
 
-        <div className={styles['feature-grid']}>
+        <div className={styles['feature-grid']} data-scroll-section>
           {bursaries.map((bursary) => (
             <div key={bursary.id} className={styles['feature-card']}>
               <h3 className={styles['feature-card__title']}>{bursary.title}</h3>

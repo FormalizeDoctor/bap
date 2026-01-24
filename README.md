@@ -1,4 +1,4 @@
-# Bursary Application Portal (BAP)
+# bap<span style="color:#208C8F">.</span> Bursary Application Portal
 
 This project is now built with Next.js, SCSS, and Framer Motion.
 

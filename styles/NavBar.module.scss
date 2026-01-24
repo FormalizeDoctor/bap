@@ -34,20 +34,35 @@
   color: $ink;
   font-size: 1.15rem;
   letter-spacing: 0.02em;
+  transition: background $transition-med, color $transition-med, box-shadow $transition-med, border-color $transition-med;
 }
 
 .nav__markText {
   color: $ink;
+  transition: color $transition-med;
 }
 
 .nav__markDot {
   color: $primary;
+  transition: color $transition-med;
+}
+
+.nav--logo-contrast .nav__mark {
+  background: #ffffff;
+  color: #121212;
+  border: 1px solid rgba(18, 18, 18, 0.08);
+  box-shadow: 0 10px 24px rgba(18, 18, 18, 0.14);
+}
+
+.nav--logo-contrast .nav__markText {
+  color: #121212;
 }
 
 .nav__subtitle {
   font-size: 0.9rem;
   color: $muted;
   font-weight: 600;
+  transition: color $transition-med;
 }
 
 .nav__links {
