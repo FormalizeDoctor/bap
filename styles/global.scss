@@ -2,21 +2,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #121212;
-  --bg-dynamic: #121212;
-  --panel: #1a1a1a;
-  --card: #1f1f1f;
-  --ink: #ffffff;
-  --ink-soft: #e5e5e5;
-  --muted: #b8b8b8;
+  --bg: #f6f8f8;
+  --bg-dynamic: #f6f8f8;
+  --panel: #ffffff;
+  --card: #f4f6f6;
+  --ink: #121212;
+  --ink-soft: #2c2c2c;
+  --muted: #4d4d4d;
   --primary: #208c8f;
   --primary-strong: #176b6d;
   --accent: #2bb3b6;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --shadow-soft: 0 16px 46px rgba(0, 0, 0, 0.36);
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --border: rgba(18, 18, 18, 0.12);
+  --border-strong: rgba(18, 18, 18, 0.22);
+  --shadow-strong: 0 24px 60px rgba(18, 18, 18, 0.16);
+  --shadow-soft: 0 16px 46px rgba(18, 18, 18, 0.12);
+  --shadow-card: 0 10px 30px rgba(18, 18, 18, 0.1);
+  --overlay-strong: rgba(255, 255, 255, 0.68);
+  --overlay-soft: rgba(255, 255, 255, 0.28);
   --radius-lg: 14px;
   --radius-xl: 18px;
 }
@@ -37,6 +39,8 @@
   --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.5);
   --shadow-soft: 0 16px 46px rgba(0, 0, 0, 0.36);
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --overlay-strong: rgba(18, 18, 18, 0.7);
+  --overlay-soft: rgba(18, 18, 18, 0.35);
 }
 
 *,
@@ -67,6 +71,7 @@ a {
 
 p {
   line-height: 1.65;
+  margin: 0;
 }
 
 h1,

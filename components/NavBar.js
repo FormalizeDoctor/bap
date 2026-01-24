@@ -23,6 +23,7 @@ export default function NavBar() {
     setTheme(next);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next;
       localStorage.setItem('theme', next);
     }
   };

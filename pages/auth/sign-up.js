@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { Chrome, Facebook, Windows } from 'lucide-react';
+import { Chrome, Facebook, LayoutGrid } from 'lucide-react';
 import NavBar from '../../components/NavBar';
 import { isSupabaseConfigured, supabase } from '../../lib/supabaseClient';
 import styles from '../../styles/Auth.module.scss';
@@ -88,7 +88,7 @@ export default function SignUp() {
               Continue with Google
             </button>
             <button type="button" className={styles.oauthButton} onClick={() => handleOAuth('azure')}>
-              <Windows size={18} />
+              <LayoutGrid size={18} />
               Continue with Microsoft
             </button>
             <button type="button" className={styles.oauthButton} onClick={() => handleOAuth('facebook')}>

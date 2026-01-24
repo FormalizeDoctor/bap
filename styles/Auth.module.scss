@@ -24,12 +24,14 @@
   margin: 0;
   color: $ink;
   font-size: 2rem;
+  line-height: 1.2;
 }
 
 .subtitle {
   margin: 0;
   color: $ink-soft;
   font-size: 1rem;
+  line-height: 1.6;
 }
 
 .form {
@@ -139,6 +141,7 @@
 .helper {
   font-size: 0.92rem;
   color: $muted;
+  line-height: 1.6;
 }
 
 .link {

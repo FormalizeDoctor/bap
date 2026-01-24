@@ -7,9 +7,9 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  width: 100%;
-  margin: 0;
-  padding: 0.85rem 2vw;
+  width: calc(100% - 4vw);
+  margin: 0 auto;
+  padding: 0.85rem 1.6vw;
   border-radius: $radius-xl;
   box-shadow: $shadow-strong;
   @include glass;
@@ -28,11 +28,11 @@
 }
 
 .nav__mark {
-  padding: 0.35rem 0.65rem;
+  padding: 0.45rem 0.85rem;
   border-radius: $radius-lg;
   background: transparent;
   color: $ink;
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   letter-spacing: 0.02em;
 }
 
