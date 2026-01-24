@@ -1,0 +1,116 @@
+@use './_tokens' as *;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #121212;
+  --bg-dynamic: #121212;
+  --panel: #1a1a1a;
+  --card: #1f1f1f;
+  --ink: #ffffff;
+  --ink-soft: #e5e5e5;
+  --muted: #b8b8b8;
+  --primary: #208c8f;
+  --primary-strong: #176b6d;
+  --accent: #2bb3b6;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 16px 46px rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+[data-theme='dark'] {
+  --bg: #121212;
+  --bg-dynamic: #121212;
+  --panel: #1a1a1a;
+  --card: #1f1f1f;
+  --ink: #ffffff;
+  --ink-soft: #e5e5e5;
+  --muted: #b8b8b8;
+  --primary: #208c8f;
+  --primary-strong: #176b6d;
+  --accent: #2bb3b6;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 16px 46px rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-dynamic);
+  color: $ink;
+  transition: background $transition-med, color $transition-med;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.page-shell {
+  width: 100%;
+  margin: 0;
+  padding: 2.4rem 3vw 3.1rem;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 999;
+}
+
+.page-loader__bar {
+  width: min(320px, 60vw);
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent), var(--primary));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  animation: loader-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes loader-pulse {
+  from {
+    transform: scaleX(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}

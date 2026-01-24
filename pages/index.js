@@ -1,27 +1,32 @@
-import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import NavBar from '../components/NavBar';
 import styles from '../styles/Home.module.scss';
 
 const features = [
   {
-    title: 'Sticky navigation',
-    body: 'Stays in view while you scroll so primary actions are always one tap away.',
+    title: 'Role-aware dashboards',
+    body: 'Funders manage bursaries and review applications; applicants track submissions and statuses.',
   },
   {
-    title: 'Anchor links',
-    body: 'Jumps to key sections without page reloads -- perfect for single-page flows.',
+    title: 'Secure by design',
+    body: 'Supabase auth + row-level security keep funder data private and applications scoped to their owners.',
   },
   {
-    title: 'Responsive by default',
-    body: 'Wraps neatly on tablets and phones with tap-friendly targets.',
+    title: 'Document workflow',
+    body: 'Applicants upload supporting docs; funders verify, comment, and decide with clear audit trails.',
   },
   {
-    title: 'CTA slots ready',
-    body: 'Two buttons you can point at signups, demos, or whatever matters most.',
+    title: 'Signals & notifications',
+    body: 'Status changes and deadlines trigger alerts so no one misses a step.',
   },
 ];
 
 export default function Home() {
+  const { scrollYProgress } = useScroll();
+  const heroParallax = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const gridParallax = useTransform(scrollYProgress, [0, 1], [0, -80]);
+
   return (
     <>
       <NavBar />
@@ -30,27 +35,31 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.4, 0.14, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
           className={styles.hero}
+          style={{ y: heroParallax }}
         >
-          <span className={styles.hero__pill}>Navigation ready</span>
-          <h1 className={styles.hero__title}>Welcome to Next.js</h1>
-          <p className={styles.hero__copy}>Start building your app with Next.js, SCSS, and Framer Motion.</p>
+          <span className={styles.hero__pill}>bap. — bursary application platform</span>
+          <h1 className={styles.hero__title}>Operational tooling for modern bursary programs</h1>
+          <p className={styles.hero__copy}>
+            bap. gives sponsors production-grade dashboards to publish, vet, and award bursaries while applicants get a
+            guided workspace with status clarity and document control.
+          </p>
 
           <div className={styles.hero__actions}>
-            <a href="#features" className={`${styles.btn} ${styles['btn--primary']}`}>
-              Explore features
-            </a>
-            <a href="#contact" className={`${styles.btn} ${styles['btn--ghost']}`}>
-              Contact the team
-            </a>
+            <Link href="/bursaries" className={`${styles.btn} ${styles['btn--primary']}`}>
+              Browse bursaries
+            </Link>
+            <Link href="/features" className={`${styles.btn} ${styles['btn--ghost']}`}>
+              See how it works
+            </Link>
           </div>
         </motion.div>
 
-        <section id="features" className={styles.section}>
+        <motion.section className={styles.section} style={{ y: gridParallax }}>
           <div className={styles.section__header}>
-            <h2 className={styles.section__title}>Navigation highlights</h2>
-            <p className={styles.section__lede}>Built to stay visible, be clickable, and adapt to any screen size.</p>
+            <h2 className={styles.section__title}>Built for bursary operations</h2>
+            <p className={styles.section__lede}>Governed data, role-aware workflows, and calm UI built for production.</p>
           </div>
 
           <div className={styles['feature-grid']}>
@@ -60,31 +69,32 @@ export default function Home() {
                 className={styles['feature-card']}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 * index, duration: 0.3, ease: [0.4, 0.14, 0.3, 1] }}
+                transition={{ delay: 0.08 * index, duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
               >
                 <h3 className={styles['feature-card__title']}>{item.title}</h3>
                 <p className={styles['feature-card__body']}>{item.body}</p>
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
-        <section id="contact" className={styles.section}>
+        <motion.section className={styles.section} style={{ y: gridParallax }}>
           <div className={styles.section__header}>
-            <h2 className={styles.section__title}>Wire your contact path</h2>
-            <p className={styles.section__lede}>Swap in your form, Calendly link, or helpdesk email.</p>
+            <h2 className={styles.section__title}>Need onboarding help?</h2>
+            <p className={styles.section__lede}>We help teams launch quickly and stay compliant.</p>
           </div>
 
           <div className={`${styles['contact-card']} ${styles.contact}`}>
             <p className={styles.contact__note}>
-              The navigation buttons already point here. Replace this copy with your preferred contact
-              details or embed a form component.
+              Set up review workflows, eligibility checks, and document templates. Our team can tailor bap. to your
+              fund’s governance and audit requirements.
             </p>
             <p className={styles.contact__note}>
-              Tip: update the button targets in `components/NavBar.js` once you know the final routes.
+              Prefer self-serve? Start with the demo bursaries and sample applications in the sandbox and switch to
+              production when you’re ready.
             </p>
           </div>
-        </section>
+        </motion.section>
       </main>
     </>
   );

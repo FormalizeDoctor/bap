@@ -4,21 +4,27 @@ import { useEffect, useState } from 'react';
 import styles from '../styles/NavBar.module.scss';
 
 const links = [
-  { href: '#top', label: 'Home' },
-  { href: '#features', label: 'Features' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/bursaries', label: 'Bursaries' },
+  { href: '/features', label: 'Features' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function NavBar() {
-  const { asPath } = useRouter();
+  const { asPath, pathname } = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const currentHash = asPath.includes('#') ? `#${asPath.split('#')[1]}` : '';
+  const [theme, setTheme] = useState('light');
 
-  const isActive = (href) => {
-    if (href === '#top') {
-      return currentHash === '#top' || currentHash === '' || asPath === '/';
+  const isActive = (href) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+  // Apply theme attribute to <html> and persist
+  const applyTheme = (value) => {
+    const next = value === 'dark' ? 'dark' : 'light';
+    setTheme(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
     }
-    return currentHash === href;
   };
 
   useEffect(() => {
@@ -26,11 +32,23 @@ export default function NavBar() {
     setIsOpen(false);
   }, [asPath]);
 
+  useEffect(() => {
+    const stored = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
+    const prefersDark =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+  }, []);
+
   return (
     <nav className={`${styles.nav} ${isOpen ? styles['nav--open'] : ''}`} aria-label="Primary">
-      <Link href="#top" className={styles.nav__logo}>
-        <span className={styles.nav__mark}>bap</span>
-        <span className={styles.nav__subtitle}>build, adapt, play</span>
+      <Link href="/" className={styles.nav__logo}>
+        <span className={styles.nav__mark}>
+          <span className={styles.nav__markText}>bap</span>
+          <span className={styles.nav__markDot}>.</span>
+        </span>
+        <span className={styles.nav__subtitle}>Bursary application platform</span>
       </Link>
 
       <button
@@ -40,6 +58,7 @@ export default function NavBar() {
         aria-label="Toggle navigation"
         onClick={() => setIsOpen((v) => !v)}
       >
+        <span />
         <span />
         <span />
       </button>
@@ -57,10 +76,19 @@ export default function NavBar() {
       </div>
 
       <div className={styles.nav__actions}>
-        <Link href="#contact" className={`${styles.nav__btn} ${styles['nav__btn--ghost']}`}>
+        <button
+          type="button"
+          className={`${styles.nav__iconbtn} ${theme === 'dark' ? styles['nav__iconbtn--active'] : ''}`}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          onClick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')}
+        >
+          <span className={styles.nav__iconbtn__sun} />
+          <span className={styles.nav__iconbtn__moon} />
+        </button>
+        <Link href="/contact" className={`${styles.nav__btn} ${styles['nav__btn--ghost']}`}>
           Talk to us
         </Link>
-        <Link href="#features" className={`${styles.nav__btn} ${styles['nav__btn--primary']}`}>
+        <Link href="/auth/sign-up" className={`${styles.nav__btn} ${styles['nav__btn--primary']}`}>
           Get started
         </Link>
       </div>
@@ -78,10 +106,19 @@ export default function NavBar() {
           ))}
         </div>
         <div className={styles['nav__panel-actions']}>
-          <Link href="#features" className={`${styles.nav__btn} ${styles['nav__btn--primary']}`}>
+          <button
+            type="button"
+            className={`${styles.nav__iconbtn} ${theme === 'dark' ? styles['nav__iconbtn--active'] : ''}`}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            onClick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            <span className={styles.nav__iconbtn__sun} />
+            <span className={styles.nav__iconbtn__moon} />
+          </button>
+          <Link href="/auth/sign-up" className={`${styles.nav__btn} ${styles['nav__btn--primary']}`}>
             Get started
           </Link>
-          <Link href="#contact" className={`${styles.nav__btn} ${styles['nav__btn--ghost']}`}>
+          <Link href="/contact" className={`${styles.nav__btn} ${styles['nav__btn--ghost']}`}>
             Talk to us
           </Link>
         </div>

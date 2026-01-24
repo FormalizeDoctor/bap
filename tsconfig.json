@@ -22,11 +22,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
-    "paths": {
-      "@/*": [
-        "src/*"
-      ]
-    },
     "allowJs": true,
     "incremental": true,
     "esModuleInterop": true
@@ -38,13 +33,7 @@
     "styles/**/*",
     "types/**/*.d.ts"
   ],
-  "references": [
-    {
-      "path": "./tsconfig.node.json"
-    }
-  ],
   "exclude": [
-    "node_modules",
-    "src"
+    "node_modules"
   ]
 }

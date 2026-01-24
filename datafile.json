@@ -1,0 +1,113 @@
+{
+  "profiles": [
+    {
+      "id": "8c1d8e7b-4f4a-4b6e-9c7d-2d1f8c5c1a11",
+      "email": "funder@bap.example",
+      "display_name": "Ubuntu Education Trust",
+      "avatar_url": "https://example.cdn/bap/avatars/funder.png",
+      "role": "funder",
+      "created_at": "2026-01-10T09:15:00Z",
+      "updated_at": "2026-01-24T12:05:00Z"
+    },
+    {
+      "id": "d4f1b2aa-7f23-4d5f-b5f4-bb86c4f96c22",
+      "email": "applicant@bap.example",
+      "display_name": "Naledi Mokoena",
+      "avatar_url": "https://example.cdn/bap/avatars/applicant.png",
+      "role": "applicant",
+      "created_at": "2026-01-12T07:30:00Z",
+      "updated_at": "2026-01-24T12:05:00Z"
+    }
+  ],
+  "bursaries": [
+    {
+      "id": "9a2b4c6d-1e2f-4a5b-9c7d-8e9f0a1b2c3d",
+      "title": "STEM Excellence Bursary",
+      "slug": "stem-excellence-bursary",
+      "summary": "Full tuition + stipend for undergraduates in STEM fields at accredited SA universities.",
+      "description": "Covers tuition, books, and a modest stipend. Applicants must maintain a 65% average and participate in mentorship.",
+      "amount_cents": 15000000,
+      "currency": "ZAR",
+      "deadline": "2026-03-15",
+      "status": "open",
+      "funder_id": "8c1d8e7b-4f4a-4b6e-9c7d-2d1f8c5c1a11",
+      "location": "South Africa",
+      "tags": ["STEM", "Undergraduate", "National"],
+      "created_at": "2026-01-18T10:00:00Z",
+      "updated_at": "2026-01-24T11:55:00Z"
+    },
+    {
+      "id": "1b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6e",
+      "title": "Rural Teacher Upliftment",
+      "slug": "rural-teacher-upliftment",
+      "summary": "Supports teaching students from rural areas with tuition and practicum stipends.",
+      "description": "Preference given to applicants who commit to teach in rural districts for 3 years post-graduation.",
+      "amount_cents": 9000000,
+      "currency": "ZAR",
+      "deadline": "2026-04-05",
+      "status": "open",
+      "funder_id": "8c1d8e7b-4f4a-4b6e-9c7d-2d1f8c5c1a11",
+      "location": "Eastern Cape, South Africa",
+      "tags": ["Education", "Teaching", "Rural"],
+      "created_at": "2026-01-20T14:20:00Z",
+      "updated_at": "2026-01-24T11:55:00Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "0f1e2d3c-4b5a-6978-89ab-0c1d2e3f4a5b",
+      "bursary_id": "9a2b4c6d-1e2f-4a5b-9c7d-8e9f0a1b2c3d",
+      "applicant_id": "d4f1b2aa-7f23-4d5f-b5f4-bb86c4f96c22",
+      "status": "submitted",
+      "answers": {
+        "motivation": "I want to pursue electrical engineering and focus on renewable microgrids.",
+        "gpa": "72",
+        "institution": "University of Cape Town",
+        "year_of_study": 2
+      },
+      "score": 78,
+      "created_at": "2026-01-22T09:42:00Z",
+      "updated_at": "2026-01-24T10:12:00Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "4c3b2a19-8f7e-4d6c-9b1a-223344556677",
+      "application_id": "0f1e2d3c-4b5a-6978-89ab-0c1d2e3f4a5b",
+      "url": "https://example.cdn/bap/docs/uct-transcript.pdf",
+      "type": "transcript",
+      "meta": { "file_name": "uct-transcript.pdf", "size_kb": 420 }
+    },
+    {
+      "id": "5e4d3c2b-1a09-48f2-9d17-8899aabbccdd",
+      "application_id": "0f1e2d3c-4b5a-6978-89ab-0c1d2e3f4a5b",
+      "url": "https://example.cdn/bap/docs/id-document.pdf",
+      "type": "id_document",
+      "meta": { "file_name": "id-document.pdf", "size_kb": 180 }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "7f6e5d4c-3b2a-1908-7f6e-5d4c3b2a1908",
+      "profile_id": "d4f1b2aa-7f23-4d5f-b5f4-bb86c4f96c22",
+      "type": "application_status",
+      "data": { "application_id": "0f1e2d3c-4b5a-6978-89ab-0c1d2e3f4a5b", "status": "submitted" },
+      "read_at": null,
+      "created_at": "2026-01-24T10:12:10Z"
+    }
+  ],
+  "tags": [
+    { "id": "tag-stem", "label": "STEM" },
+    { "id": "tag-education", "label": "Education" },
+    { "id": "tag-teaching", "label": "Teaching" },
+    { "id": "tag-rural", "label": "Rural" },
+    { "id": "tag-undergrad", "label": "Undergraduate" }
+  ],
+  "bursary_tags": [
+    { "bursary_id": "9a2b4c6d-1e2f-4a5b-9c7d-8e9f0a1b2c3d", "tag_id": "tag-stem" },
+    { "bursary_id": "9a2b4c6d-1e2f-4a5b-9c7d-8e9f0a1b2c3d", "tag_id": "tag-undergrad" },
+    { "bursary_id": "1b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6e", "tag_id": "tag-education" },
+    { "bursary_id": "1b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6e", "tag_id": "tag-teaching" },
+    { "bursary_id": "1b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6e", "tag_id": "tag-rural" }
+  ]
+}

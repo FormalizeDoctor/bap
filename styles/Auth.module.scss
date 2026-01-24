@@ -1,0 +1,163 @@
+@use './_tokens' as *;
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 4rem 4vw;
+}
+
+.card {
+  width: min(520px, 100%);
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $radius-xl;
+  padding: 2.6rem 2.4rem;
+  box-shadow: $shadow-soft;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.title {
+  margin: 0;
+  color: $ink;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: $ink-soft;
+  font-size: 1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.95rem;
+  color: $ink;
+  font-weight: 600;
+}
+
+.input {
+  height: 46px;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  padding: 0 1rem;
+  background: $card;
+  color: $ink;
+  font-size: 0.95rem;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+}
+
+.input:focus {
+  border-color: color-mix(in srgb, $primary 45%, $border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, $primary 20%, transparent);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.btn {
+  @include button-base;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.btnPrimary {
+  color: #fff;
+  background: linear-gradient(135deg, $primary, $primary-strong);
+  box-shadow: 0 16px 32px rgba(109, 40, 217, 0.2);
+  border: 1px solid color-mix(in srgb, $primary 40%, transparent);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(109, 40, 217, 0.26);
+}
+
+.btnGhost {
+  color: $ink;
+  border: 1px solid $border;
+  background: color-mix(in srgb, $panel 92%, $ink 4%);
+}
+
+.btnGhost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.oauth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.oauthButton {
+  @include button-base;
+  font-weight: 600;
+  border: 1px solid $border;
+  background: $card;
+  color: $ink;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 46px;
+}
+
+.oauthButton:hover {
+  transform: translateY(-2px);
+  border-color: $border-strong;
+  box-shadow: $shadow-card;
+}
+
+.oauthBadge {
+  font-size: 0.8rem;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.helper {
+  font-size: 0.92rem;
+  color: $muted;
+}
+
+.link {
+  color: $primary;
+  font-weight: 600;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $muted;
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: $border;
+}

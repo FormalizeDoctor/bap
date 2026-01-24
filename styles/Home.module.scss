@@ -1,19 +1,20 @@
 @use './_tokens' as *;
 
 .page {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 2.6rem 1.5rem 3.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 3.2rem 4vw 3.6rem;
   display: flex;
   flex-direction: column;
-  gap: 2.6rem;
+  gap: 3rem;
+  min-height: 100vh;
 }
 
 .hero {
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.15rem;
   align-items: center;
 }
 
@@ -21,27 +22,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.5rem 0.95rem;
+  padding: 0.55rem 1rem;
   border-radius: $radius-pill;
-  background: rgba($color-primary, 0.12);
-  color: $color-primary;
+  background: color-mix(in srgb, $primary 12%, transparent);
+  color: $primary;
   font-weight: 700;
   letter-spacing: 0.01em;
   font-size: 0.96rem;
-  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.14);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.14);
 }
 
 .hero__title {
-  color: $color-ink;
-  font-size: clamp(2.3rem, 3vw + 1rem, 3.2rem);
+  color: $ink;
+  font-size: clamp(2.35rem, 3vw + 1rem, 3.35rem);
   line-height: 1.08;
   margin: 0;
 }
 
 .hero__copy {
-  color: $color-ink-soft;
+  color: $ink-soft;
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1.06rem;
+  max-width: 660px;
 }
 
 .hero__actions {
@@ -54,24 +56,27 @@
 
 .btn {
   @include button-base;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .btn--primary {
-  color: $color-surface;
-  background: linear-gradient(120deg, $color-accent, $color-primary);
-  box-shadow: $shadow-cta;
+  color: #fff;
+  background: linear-gradient(120deg, $primary, $primary-strong);
+  box-shadow: 0 18px 32px rgba(109, 40, 217, 0.22);
+  border: 1px solid color-mix(in srgb, $primary 40%, transparent);
 }
 
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: $shadow-cta-strong;
+  box-shadow: 0 22px 40px rgba(109, 40, 217, 0.28);
 }
 
 .btn--ghost {
-  background: $color-card;
-  color: $color-ink;
-  border: 1px solid #e2e8f0;
-  box-shadow: $shadow-soft;
+  background: color-mix(in srgb, $panel 90%, $ink 5%);
+  color: $ink;
+  border: 1px solid $border;
+  box-shadow: $shadow-card;
 }
 
 .btn--ghost:hover {
@@ -80,14 +85,15 @@
 }
 
 .section {
-  background: $color-panel;
-  border: 1px solid #e2e8f0;
+  background: $panel;
+  border: 1px solid $border;
   border-radius: $radius-xl;
-  padding: 1.8rem 1.5rem;
+  padding: 2.2rem 2rem;
   box-shadow: $shadow-soft;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  transition: background $transition-med, border-color $transition-med, box-shadow $transition-med;
 }
 
 .section__header {
@@ -100,43 +106,44 @@
 
 .section__title {
   margin: 0;
-  color: $color-ink;
+  color: $ink;
 }
 
 .section__lede {
-  color: $color-ink-soft;
+  color: $ink-soft;
   margin: 0;
 }
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.4rem;
 }
 
 .feature-card {
   @include card;
-  padding: 1.2rem 1.05rem;
+  padding: 1.25rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  transition: transform $transition-med, box-shadow $transition-med;
+  transition: transform $transition-med, box-shadow $transition-med, border-color $transition-med;
 }
 
 .feature-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  border-color: $border-strong;
 }
 
 .feature-card__title {
   margin: 0;
-  color: #111827;
-  font-size: 1.06rem;
+  color: $ink;
+  font-size: 1.08rem;
 }
 
 .feature-card__body {
-  color: #4b5563;
-  font-size: 0.98rem;
+  color: $ink-soft;
+  font-size: 0.99rem;
   margin: 0;
 }
 
@@ -148,13 +155,13 @@
 
 .contact-card {
   @include card;
-  padding: 1.15rem 1.05rem;
+  padding: 1.2rem 1.1rem;
   box-shadow: $shadow-card;
 }
 
 .contact__note {
   margin: 0;
-  color: $color-ink-soft;
+  color: $ink-soft;
 }
 
 @media (max-width: 780px) {

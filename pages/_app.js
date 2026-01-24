@@ -1,47 +1,27 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
-
-function ScrollToTopController() {
-  const router = useRouter();
-
-  // Keep the scroll function in state so it stays stable and can be reused.
-  const [scrollToTop] = useState(
-    () => () => window.scrollTo({ top: 0, behavior: 'smooth' })
-  );
-
-  const runScroll = useCallback(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    // Double RAF ensures we scroll after Next finishes layout for the new route/hash.
-    requestAnimationFrame(() => requestAnimationFrame(scrollToTop));
-  }, [scrollToTop]);
-
-  // Initial mount
-  useEffect(() => {
-    runScroll();
-  }, [runScroll]);
-
-  // Fire on route changes and hash changes (e.g., #top, #features)
-  useEffect(() => {
-    const handleComplete = () => runScroll();
-
-    router.events.on('routeChangeComplete', handleComplete);
-    router.events.on('hashChangeComplete', handleComplete);
-
-    return () => {
-      router.events.off('routeChangeComplete', handleComplete);
-      router.events.off('hashChangeComplete', handleComplete);
-    };
-  }, [router.events, runScroll]);
-
-  return null;
-}
+import { useEffect } from 'react';
+import 'normalize.css';
+import '../styles/global.scss';
+import ScrollManager from '../components/ScrollManager';
 
 export default function MyApp({ Component, pageProps }) {
+  useEffect(() => {
+    const handler = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight || 1;
+      const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      const start = { r: 18, g: 18, b: 18 }; // #121212
+      const end = { r: 32, g: 140, b: 143 }; // #208C8F
+      const mix = (s, e) => Math.round(s + (e - s) * progress);
+      const color = `rgb(${mix(start.r, end.r)}, ${mix(start.g, end.g)}, ${mix(start.b, end.b)})`;
+      document.documentElement.style.setProperty('--bg-dynamic', color);
+    };
+    handler();
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
   return (
     <>
-      <ScrollToTopController />
+      <ScrollManager />
       <Component {...pageProps} />
     </>
   );

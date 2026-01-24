@@ -2,24 +2,26 @@
 
 .nav {
   position: sticky;
-  top: 12px;
-  z-index: 10;
+  top: 14px;
+  z-index: 20;
   display: flex;
   align-items: center;
   gap: 1rem;
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 0.95rem 1.15rem;
-  border-radius: $radius-lg;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 2vw;
+  border-radius: $radius-xl;
   box-shadow: $shadow-strong;
-  @include glass();
+  @include glass;
+  backdrop-filter: blur(18px);
+  transition: background $transition-med, border-color $transition-med, box-shadow $transition-med;
 }
 
 .nav__logo {
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
-  color: $color-text;
+  color: $ink;
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -28,75 +30,89 @@
 .nav__mark {
   padding: 0.35rem 0.65rem;
   border-radius: $radius-lg;
-  background: linear-gradient(120deg, $color-primary, $color-accent);
-  color: $color-surface;
+  background: transparent;
+  color: $ink;
   font-size: 0.95rem;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.nav__markText {
+  color: $ink;
+}
+
+.nav__markDot {
+  color: $primary;
 }
 
 .nav__subtitle {
-  font-size: 0.88rem;
-  color: $color-muted;
+  font-size: 0.9rem;
+  color: $muted;
+  font-weight: 600;
 }
 
 .nav__links {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.7rem;
+  gap: clamp(0.5rem, 1vw, 1rem);
   flex: 1;
+  min-width: 0;
 }
 
 .nav__link {
   padding: 0.55rem 0.95rem;
-  color: $color-text;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: $ink;
   border-radius: $radius-lg;
   text-decoration: none;
   transition: color $transition-fast, background $transition-fast, transform $transition-fast;
 }
 
 .nav__link:hover {
-  color: white;
-  background: rgba(255, 255, 255, 0.06);
+  color: $primary;
+  background: rgba(109, 40, 217, 0.08);
   transform: translateY(-2px);
 }
 
 .nav__link--active {
-  color: $color-surface;
-  background: linear-gradient(120deg, $color-accent, $color-primary);
-  box-shadow: 0 10px 22px rgba(124, 58, 237, 0.25);
+  color: #fff;
+  background: linear-gradient(125deg, $accent, $primary);
+  box-shadow: 0 12px 28px rgba(109, 40, 217, 0.26);
 }
 
 .nav__actions {
   display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
   align-items: center;
+  gap: 0.55rem;
 }
 
 .nav__btn {
   @include button-base;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .nav__btn--primary {
-  color: $color-surface;
-  background: linear-gradient(135deg, $color-accent, $color-primary);
-  box-shadow: $shadow-cta;
+  color: #fff;
+  background: linear-gradient(135deg, $primary, $primary-strong);
+  box-shadow: 0 16px 32px rgba(109, 40, 217, 0.2);
+  border: 1px solid color-mix(in srgb, $primary 40%, transparent);
 }
 
 .nav__btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: $shadow-cta-strong;
+  box-shadow: 0 20px 40px rgba(109, 40, 217, 0.26);
 }
 
 .nav__btn--ghost {
-  color: $color-text;
-  border: 1px solid $color-border;
-  background: rgba(255, 255, 255, 0.04);
+  color: $ink;
+  border: 1px solid $border;
+  background: color-mix(in srgb, $panel 92%, $ink 4%);
 }
 
 .nav__btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.8);
   transform: translateY(-2px);
 }
 
@@ -105,39 +121,100 @@
   width: 44px;
   height: 44px;
   border-radius: $radius-lg;
-  border: 1px solid $color-border;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border;
+  background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   gap: 6px;
   padding: 0;
-  transition: background $transition-fast, border-color $transition-fast;
+  transition: background $transition-fast, border-color $transition-fast, transform $transition-fast;
+  box-shadow: $shadow-soft;
 }
 
 .nav__toggle span {
   display: block;
-  width: 18px;
+  width: 20px;
   height: 2px;
-  background: $color-text;
+  background: $ink;
   border-radius: 999px;
-  transition: transform $transition-fast, opacity $transition-fast;
+  transition: transform $transition-fast, opacity $transition-fast, width $transition-fast;
 }
 
-.nav--open .nav__toggle span:first-child {
-  transform: translateY(4px) rotate(45deg);
+.nav__toggle span:nth-child(2) {
+  width: 16px;
 }
 
-.nav--open .nav__toggle span:last-child {
-  transform: translateY(-4px) rotate(-45deg);
+.nav__toggle span:nth-child(3) {
+  width: 12px;
 }
 
-.nav__panel {
-  display: none;
+.nav__toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: $border-strong;
+  transform: translateY(-1px);
 }
 
-.nav--open .nav__panel {
-  display: flex;
+.nav--open .nav__toggle span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  width: 20px;
+}
+
+.nav--open .nav__toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav--open .nav__toggle span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 20px;
+}
+
+.nav__iconbtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid $border;
+  background: rgba(255, 255, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: background $transition-fast, border-color $transition-fast, transform $transition-fast, box-shadow $transition-fast;
+}
+
+.nav__iconbtn__sun,
+.nav__iconbtn__moon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $primary;
+  transition: opacity $transition-fast, transform $transition-fast;
+}
+
+.nav__iconbtn__moon {
+  box-shadow: inset -6px -6px 0 0 $panel;
+  opacity: 0;
+  transform: scale(0.6) translateX(6px);
+}
+
+.nav__iconbtn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: $border-strong;
+  transform: translateY(-1px);
+  box-shadow: $shadow-soft;
+}
+
+.nav__iconbtn--active .nav__iconbtn__sun {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.nav__iconbtn--active .nav__iconbtn__moon {
+  opacity: 1;
+  transform: scale(1) translateX(0);
 }
 
 .nav__panel {
@@ -147,12 +224,25 @@
   right: 0;
   padding: 0.9rem 1rem 1.05rem;
   border-radius: $radius-lg;
-  box-shadow: $shadow-medium;
+  box-shadow: $shadow-soft;
   flex-direction: column;
   gap: 0.9rem;
   align-items: stretch;
-  background: $color-surface-strong;
-  border: 1px solid $color-border;
+  background: $panel;
+  border: 1px solid $border;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.98);
+  transition: opacity $transition-med, transform $transition-med, visibility $transition-med;
+  display: flex;
+}
+
+.nav--open .nav__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
 }
 
 .nav__panel-links {
@@ -174,9 +264,10 @@
   gap: 0.5rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .nav {
     justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .nav__links,
